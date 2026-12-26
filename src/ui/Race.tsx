@@ -155,9 +155,6 @@ export function RaceHud({
         </div>
         <div className="flex max-w-[50%] flex-col items-end gap-1">
           {showBoard && <Leaderboard board={board} />}
-          {chrome && (
-            
-          )}
         </div>
       </div>
 
