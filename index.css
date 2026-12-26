@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-game: "Fredoka", "Baloo 2", "Nunito", system-ui, sans-serif;
+  --color-navy: #2b2d5c;
+  --color-lav: #050b18;
+  --color-candy: #f06fb1;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #050b18;
+  font-family: var(--font-game);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+/* Big outlined score number (hyper-casual look) */
+.outline-text {
+  color: #fff;
+  -webkit-text-stroke: 0.14em #2b2d5c;
+  paint-order: stroke fill;
+  text-shadow: 0 0.08em 0 rgba(43, 45, 92, 0.45);
+  line-height: 1;
+}
+
+.outline-text-thin {
+  color: #fff;
+  -webkit-text-stroke: 0.08em #2b2d5c;
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em 0 rgba(43, 45, 92, 0.4);
+  line-height: 1.05;
+}
+
+@keyframes hint-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.hint-fade {
+  animation: hint-fade 4.2s ease-out forwards;
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.pop-in {
+  animation: pop-in 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.float-y {
+  animation: float-y 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(255, 255, 255, 0);
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+.btn-3d {
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22), 0 10px 20px rgba(0, 0, 0, 0.18);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.btn-3d:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+@keyframes coin-pop {
+  0% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.coin-pop {
+  animation: coin-pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
